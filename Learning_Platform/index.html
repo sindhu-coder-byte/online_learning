@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edu Academy | homepage</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+<nav class="bg-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+    <div class="flex items-center space-x-4">
+      <span id="logo" class="text-2xl font-bold text-blue-600 animate-pulse">Edu Academy</span>
+      <select id="categoryFilter" class="border rounded px-2 py-1 text-gray-600">
+        <option value="">All Categories</option>
+        <option value="Tech">Tech</option>
+        <option value="Design">Design</option>
+        <option value="Business">Business</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Development">Development</option>
+        <option value="Photography">Photography</option>
+        <option value="Language">Language</option>
+      </select>
+    </div>
+
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="Search courses..."
+      class="border rounded px-3 py-1 w-64"
+    />
+
+    <!-- Right side user nav -->
+    <div class="flex items-center space-x-4">
+      <!-- Login/Register Links -->
+      <div id="loginRegisterLinks" class="flex items-center space-x-4">
+        <a href="login.html" class="text-gray-600 hover:text-blue-600">Login</a>
+        <a href="register.html" class="text-gray-600 hover:text-blue-600">Register</a>
+      </div>
+
+      <!-- User info and logout (hidden by default) -->
+      <div id="userNav" class="hidden items-center space-x-3">
+        <span id="welcomeUser" class="text-gray-700 font-medium"></span>
+        <button
+          id="logoutBtn"
+          class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+          title="Logout"
+        >
+          Logout
+        </button>
+      </div>
+
+      <a href="cart.html" class="relative text-gray-600 hover:text-blue-600">
+        <svg
+          class="w-6 h-6 inline"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          viewBox="0 0 24 24"
+        >
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span
+          id="cartCount"
+          class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1 rounded-full"
+          >0</span
+        >
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Hero Section -->
+  <section class="bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-16 flex flex-col-reverse md:flex-row items-center gap-10">
+      <div class="md:w-1/2">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-4">
+          Upskill Yourself with Top Online Courses
+        </h1>
+        <p class="text-gray-700 mb-6 text-lg">
+          Learn the most in-demand skills, from tech to design to business, and grow your career with hands-on projects and expert instructors.
+        </p>
+        <button
+          onclick="document.getElementById('courseList').scrollIntoView({behavior:'smooth'})"
+          class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+        >
+          Explore Courses
+        </button>
+      </div>
+      <div class="md:w-1/2">
+        <img
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+          alt="Learning Illustration"
+          class="rounded-lg shadow-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-gray-100 py-16">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+      <div>
+        <!-- Icon: Academic Cap -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-4 h-12 w-12 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.882a12.08 12.08 0 01-6.16-11.304L12 14z" />
+        </svg>
+        <h3 class="text-xl font-semibold mb-2">Expert Instructors</h3>
+        <p class="text-gray-600">Learn from industry professionals and experienced teachers.</p>
+      </div>
+      <div>
+        <!-- Icon: Device Mobile -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-4 h-12 w-12 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01" />
+        </svg>
+        <h3 class="text-xl font-semibold mb-2">Learn Anywhere</h3>
+        <p class="text-gray-600">Access courses on desktop, tablet, or mobile anytime, anywhere.</p>
+      </div>
+      <div>
+        <!-- Icon: Lightning Bolt -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-4 h-12 w-12 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <h3 class="text-xl font-semibold mb-2">Fast Learning</h3>
+        <p class="text-gray-600">Engaging videos and projects that accelerate your skill growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Growth Section -->
+  <section class="py-16 max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12">How This Course Will Grow Your Career</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-center">
+      <div>
+        <div class="mx-auto mb-4 w-16 h-16 flex items-center justify-center rounded-full bg-blue-600 text-white">
+          <!-- Icon: Briefcase -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7V5a4 4 0 00-8 0v2" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-1">Increase Job Opportunities</h3>
+        <p class="text-gray-600">Stand out with skills that employers are looking for.</p>
+      </div>
+      <div>
+        <div class="mx-auto mb-4 w-16 h-16 flex items-center justify-center rounded-full bg-blue-600 text-white">
+          <!-- Icon: Trending Up -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-1">Boost Your Earnings</h3>
+        <p class="text-gray-600">Learn skills that can lead to higher salaries and promotions.</p>
+      </div>
+      <div>
+        <div class="mx-auto mb-4 w-16 h-16 flex items-center justify-center rounded-full bg-blue-600 text-white">
+          <!-- Icon: Clock -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-1">Flexible Learning</h3>
+        <p class="text-gray-600">Study at your own pace, anytime, without disrupting your schedule.</p>
+      </div>
+      <div>
+        <div class="mx-auto mb-4 w-16 h-16 flex items-center justify-center rounded-full bg-blue-600 text-white">
+          <!-- Icon: Users -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20H4v-2a4 4 0 013-3.87" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-1">Network Building</h3>
+        <p class="text-gray-600">Connect with peers and professionals to grow your career.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compatibility Section -->
+  <section class="bg-gray-100 py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-8">Who Should Take These Courses?</h2>
+      <div class="flex flex-col md:flex-row justify-center gap-12">
+        <div class="bg-white rounded-lg shadow p-8 flex flex-col items-center max-w-xs mx-auto">
+          <!-- Icon: Academic Cap -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-600 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.882a12.08 12.08 0 01-6.16-11.304L12 14z" />
+          </svg>
+          <h3 class="text-xl font-semibold mb-2">Students & Beginners</h3>
+          <p class="text-gray-600">Perfect for learners who want to start a new career or skill.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-8 flex flex-col items-center max-w-xs mx-auto">
+          <!-- Icon: Briefcase -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-600 mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7V5a4 4 0 00-8 0v2" />
+          </svg>
+          <h3 class="text-xl font-semibold mb-2">Experienced Employees</h3>
+          <p class="text-gray-600">Upskill and stay relevant in your current profession.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Grid -->
+  <div
+    class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+    id="courseList"
+  >
+    <!-- Course cards will be injected here -->
+  </div>
+
+<!-- Register Popup -->
+<div
+  id="registerPopup"
+  class="hidden fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
+  aria-modal="true"
+  role="dialog"
+  aria-labelledby="registerPopupTitle"
+>
+  <div class="bg-white p-6 rounded-lg shadow-lg max-w-sm w-full mx-4 relative">
+    <button
+      onclick="closeRegisterPopup()"
+      class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 focus:outline-none"
+      aria-label="Close popup"
+    >
+      &times;
+    </button>
+    <h2 id="registerPopupTitle" class="text-xl font-semibold mb-4 text-center text-blue-600">
+      Please Register
+    </h2>
+    <p class="mb-6 text-center text-gray-700">
+      You need to register to enroll in courses.
+    </p>
+    <div class="flex justify-center gap-6">
+      <a href="register.html" class="text-blue-600 underline font-medium hover:text-blue-800">
+        Go to Register
+      </a>
+      <button
+        onclick="closeRegisterPopup()"
+        class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 focus:outline-none"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- Testimonials Section -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-10">What Our Students Say</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-lg shadow p-6">
+        <p class="text-yellow-500 text-2xl mb-2">★★★★★</p>
+        <p class="italic text-gray-700">"This platform helped me learn skills quickly and effectively!"</p>
+        <p class="mt-4 font-semibold">— Madhu</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <p class="text-yellow-500 text-2xl mb-2">★★★★☆</p>
+        <p class="italic text-gray-700">"The courses are well structured and easy to follow."</p>
+        <p class="mt-4 font-semibold">— Ravi</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <p class="text-yellow-500 text-2xl mb-2">★★★★★</p>
+        <p class="italic text-gray-700">"I landed my dream job after completing a course here."</p>
+        <p class="mt-4 font-semibold">— Sarah</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="bg-white border-t p-10 text-gray-600">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+
+    <!-- Column 1: About -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">About Edu Academy</h3>
+      <p class="text-sm leading-relaxed">
+        Edu Academy is a leading online learning platform offering
+        high-quality courses across Tech, Design, Business and more.
+        Learn at your own pace and boost your career.
+      </p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Quick Links</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-blue-600">Home</a></li>
+        <li><a href="#" class="hover:text-blue-600">Courses</a></li>
+        <li><a href="#" class="hover:text-blue-600">Pricing</a></li>
+        <li><a href="#" class="hover:text-blue-600">Blog</a></li>
+        <li><a href="#" class="hover:text-blue-600">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Support -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Support</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-blue-600">Contact Us</a></li>
+        <li><a href="#" class="hover:text-blue-600">Help Center</a></li>
+        <li><a href="#" class="hover:text-blue-600">Terms of Service</a></li>
+        <li><a href="#" class="hover:text-blue-600">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Connect with Us -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Connect with Us</h3>
+      <div class="flex space-x-4">
+        <a href="#" aria-label="Facebook" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 1 0-11.5 9.87v-6.99h-2.5v-2.88h2.5V9.5c0-2.47 1.46-3.84 3.7-3.84 1.07 0 2.2.19 2.2.19v2.42h-1.23c-1.21 0-1.58.75-1.58 1.52v1.82h2.7l-.43 2.88h-2.27v6.99A10 10 0 0 0 22 12z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Twitter" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37a4 4 0 1 1-4.73-4.73 4 4 0 0 1 4.73 4.73z"/>
+            <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-14h4v2a4 4 0 0 1 4-2z"/>
+            <rect width="4" height="14" x="2" y="10"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+     <p class="mt-4 text-sm">&copy; 2025 Edu Academy. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const courses = [
+    { id: 1, title: "JavaScript for Beginners", instructor: "John Doe", price: "₹499", rating: 4.5, category: "Tech", image: "images/js.jpeg" },
+    { id: 2, title: "Python Programming", instructor: "Tom Harris", price: "₹599", rating: 4.5, category: "Tech", image: "images/python1.jpeg" },
+    { id: 3, title: "React.js Frontend Development", instructor: "Emily Davis", price: "₹999", rating: 4.8, category: "Tech", image: "images/react.jpeg" },
+    { id: 4, title: "UI/UX Design Masterclass", instructor: "Jane Smith", price: "₹799", rating: 4.7, category: "Design", image: "images/ui.jpeg" },
+    { id: 5, title: "Business Strategy Basics", instructor: "David Lee", price: "₹599", rating: 4.3, category: "Business", image: "images/business.jpeg" },
+    { id: 6, title: "Advanced Photoshop", instructor: "Mike Wilson", price: "₹699", rating: 4.6, category: "Design", image: "images/ps photoshop.jpeg" },
+    { id: 7, title: "Entrepreneurship 101", instructor: "Sarah Brown", price: "₹799", rating: 4.4, category: "Business", image: "images/entre.jpeg" },
+    { id: 8, title: "Logo Design Fundamentals", instructor: "Anna Scott", price: "₹499", rating: 4.2, category: "Design", image: "images/logo.jpeg" },
+    { id: 9, title: "Marketing for Beginners", instructor: "Chris Martin", price: "₹699", rating: 4.6, category: "Business", image: "images/digital.jpeg" }
+  ];
+
+  // Helper to render star rating (supports half stars)
+  function renderStars(rating) {
+    const fullStars = Math.floor(rating);
+    const halfStar = rating - fullStars >= 0.5;
+    let starsHTML = "";
+
+    for (let i = 0; i < fullStars; i++) {
+      starsHTML += `<svg aria-hidden="true" class="inline w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.97a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.377 2.455a1 1 0 00-.364 1.118l1.286 3.97c.3.921-.755 1.688-1.54 1.118L10 13.347l-3.377 2.455c-.784.57-1.838-.197-1.54-1.118l1.286-3.97a1 1 0 00-.364-1.118L3.628 9.397c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.97z"/></svg>`;
+    }
+    if (halfStar) {
+      starsHTML += `<svg aria-hidden="true" class="inline w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><defs><linearGradient id="half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path fill="url(#half)" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.97a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.377 2.455a1 1 0 00-.364 1.118l1.286 3.97c.3.921-.755 1.688-1.54 1.118L10 13.347l-3.377 2.455c-.784.57-1.838-.197-1.54-1.118l1.286-3.97a1 1 0 00-.364-1.118L3.628 9.397c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.97z"/></svg>`;
+    }
+
+    return starsHTML;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const courseList = document.getElementById("courseList");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const searchInput = document.getElementById("searchInput");
+    const registerPopup = document.getElementById("registerPopup");
+
+    // Elements for Navbar user display
+    const loginRegisterLinks = document.getElementById("loginRegisterLinks");
+    const userNav = document.getElementById("userNav");
+    const welcomeUser = document.getElementById("welcomeUser");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    // Function to update Navbar depending on login state
+    function updateNavbarUser() {
+      let loggedInUser = localStorage.getItem("loggedInUser");
+      if (loggedInUser) {
+        try {
+          loggedInUser = JSON.parse(loggedInUser);
+        } catch {
+          loggedInUser = null;
+        }
+      }
+
+      if (loggedInUser && loggedInUser.username) {
+        // Hide login/register, show username & logout
+        if (loginRegisterLinks) loginRegisterLinks.style.display = "none";
+        if (userNav) {
+          userNav.classList.remove("hidden");
+          welcomeUser.textContent = `Welcome, ${loggedInUser.username}`;
+        }
+      } else {
+        // Show login/register, hide userNav
+        if (loginRegisterLinks) loginRegisterLinks.style.display = "flex";
+        if (userNav) {
+          userNav.classList.add("hidden");
+          welcomeUser.textContent = "";
+        }
+      }
+    }
+
+    // Logout button click handler
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("loggedInUser");
+        localStorage.removeItem("selectedCourse");
+        updateNavbarUser();
+        window.location.href = "index.html"; // Or your landing page
+      });
+    }
+
+    // Render courses based on filter and search
+    function renderCourses(filterCategory = "", searchTerm = "") {
+      courseList.innerHTML = "";
+
+      let filteredCourses = courses;
+
+      if (filterCategory.trim()) {
+        const category = filterCategory.trim().toLowerCase();
+        filteredCourses = filteredCourses.filter(
+          (c) => c.category.toLowerCase() === category
+        );
+      }
+
+      if (searchTerm.trim()) {
+        const term = searchTerm.trim().toLowerCase();
+        filteredCourses = filteredCourses.filter((c) =>
+          c.title.toLowerCase().includes(term)
+        );
+      }
+
+      if (filteredCourses.length === 0) {
+        courseList.innerHTML = `<p class="col-span-full text-center text-gray-600">No courses found.</p>`;
+        return;
+      }
+
+      filteredCourses.forEach((course) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow p-4 flex flex-col";
+
+        card.innerHTML = `
+          <img src="${course.image}" alt="${course.title}" class="rounded mb-4 h-40 object-cover" />
+          <h3 class="text-lg font-semibold mb-1">${course.title}</h3>
+          <p class="text-gray-600 mb-1">Instructor: ${course.instructor}</p>
+          <p class="text-gray-600 mb-2">Category: ${course.category}</p>
+          <div class="flex items-center mb-2">
+            <div class="mr-2">${renderStars(course.rating)}</div>
+            <span class="text-gray-500 text-sm">(${course.rating.toFixed(1)})</span>
+          </div>
+          <p class="text-blue-600 font-bold mb-4">${course.price}</p>
+          <button
+            onclick="enrollCourse(${course.id})"
+            class="mt-auto bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1"
+          >
+            Enroll Now
+          </button>
+        `;
+
+        courseList.appendChild(card);
+      });
+    }
+
+    window.enrollCourse = function (courseId) {
+      const loggedInUserStr = localStorage.getItem("loggedInUser");
+      let loggedInUser = null;
+      if (loggedInUserStr) {
+        try {
+          loggedInUser = JSON.parse(loggedInUserStr);
+        } catch {}
+      }
+      if (!loggedInUser) {
+        // Show popup if not logged in
+        if (registerPopup) registerPopup.classList.remove("hidden");
+        return;
+      }
+      // User logged in — proceed
+      const selectedCourse = courses.find((c) => c.id === courseId);
+      if (selectedCourse) {
+        localStorage.setItem("selectedCourse", JSON.stringify(selectedCourse));
+        window.location.href = "course.html";
+      }
+    };
+
+    function closeRegisterPopup() {
+      if (registerPopup) registerPopup.classList.add("hidden");
+    }
+    window.closeRegisterPopup = closeRegisterPopup; // expose for inline onclick
+
+    // Close popup on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && registerPopup && !registerPopup.classList.contains("hidden")) {
+        closeRegisterPopup();
+      }
+    });
+
+    if (categoryFilter) {
+      categoryFilter.addEventListener("change", () => {
+        renderCourses(categoryFilter.value, searchInput.value);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        renderCourses(categoryFilter.value, searchInput.value);
+      });
+    }
+
+    if (registerPopup) {
+      const registerLink = registerPopup.querySelector("a[href='register.html']");
+      if (registerLink) {
+        registerLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeRegisterPopup();
+          window.location.href = "register.html";
+        });
+      }
+    }
+
+    // Initial setup
+    updateNavbarUser();
+    renderCourses();
+  });
+</script>
+
+</body>
+</html>

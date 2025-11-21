@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edu Academy | coursepage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+<nav class="bg-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+    <div class="flex items-center space-x-4">
+      <span id="logo" class="text-2xl font-bold text-blue-600 animate-pulse">Edu Academy</span>
+      <select id="categoryFilter" class="border rounded px-2 py-1 text-gray-600">
+        <option value="">All Categories</option>
+        <option value="Tech">Tech</option>
+        <option value="Design">Design</option>
+        <option value="Business">Business</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Development">Development</option>
+        <option value="Photography">Photography</option>
+        <option value="Language">Language</option>
+      </select>
+    </div>
+
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="Search courses..."
+      class="border rounded px-3 py-1 w-64"
+    />
+
+    <!-- Login/Register links shown when not logged in -->
+    <div id="loginRegisterLinks" class="flex items-center space-x-4">
+      <a href="login.html" class="text-gray-600 hover:text-blue-600">Login</a>
+      <a href="register.html" class="text-gray-600 hover:text-blue-600">Register</a>
+    </div>
+
+    <a href="cart.html" class="relative text-gray-600 hover:text-blue-600">
+        <svg
+          class="w-6 h-6 inline"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          viewBox="0 0 24 24"
+        >
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span
+          id="cartCount"
+          class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1 rounded-full">0</span>
+      </a>
+
+    <!-- User info and logout button shown when logged in -->
+    <div id="userNav" class="hidden items-center space-x-3">
+      <span id="welcomeUser" class="text-gray-700 font-medium"></span>
+      <button
+        id="logoutBtn"
+        class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+        title="Logout"
+      >
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+  <!-- Main content -->
+  <main class="max-w-7xl mx-auto p-6 flex-grow">
+
+    <!-- Course Header -->
+    <section id="courseHeader" class="mb-6 border-b pb-4">
+      <h1 id="courseTitle" class="text-4xl font-extrabold mb-2"></h1>
+      <div class="flex gap-6 text-gray-600 text-sm">
+        <div><strong>Instructor:</strong> <span id="courseInstructor"></span></div>
+        <div>
+          <strong>Rating:</strong>
+          <span id="courseRating" class="text-yellow-500"></span>
+        </div>
+        <div><strong>Category:</strong> <span id="courseCategory"></span></div>
+      </div>
+    </section>
+
+    <!-- Course Info & Actions -->
+    <section class="flex flex-col md:flex-row gap-8 mb-8">
+
+      <!-- Course Image -->
+      <img
+        id="courseImage"
+        src=""
+        alt="Course Image"
+        class="w-full md:w-1/2 rounded shadow-md object-cover max-h-80"
+      />
+
+      <!-- Details -->
+      <div class="md:w-1/2 flex flex-col justify-between">
+
+        <div>
+          <p class="text-xl font-semibold text-blue-600 mb-2" id="coursePrice"></p>
+
+          <div>
+            <p class="font-semibold">Main Progress:</p>
+            <div class="w-full bg-gray-300 rounded h-4 mb-3">
+              <div
+                id="progressBar"
+                class="bg-blue-600 h-4 rounded"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p class="mb-2 text-gray-600" id="progressPercent">0%</p>
+          </div>
+
+          <p><strong>Level:</strong> <span id="courseLevel">Beginner</span></p>
+          <p><strong>Language:</strong> <span id="courseLanguage">English</span></p>
+        </div>
+
+        <div class="mt-6 flex gap-4">
+          <button
+            id="enrollBtn"
+            class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700"
+          >
+            Enroll Now
+          </button>
+          <button
+            id="addToCartBtn"
+            class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Description -->
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-3">Course Description</h2>
+      <p id="courseOverview" class="mb-3"></p>
+      <div>
+        <h3 class="font-semibold mb-1">What you'll learn:</h3>
+        <ul id="learnPoints" class="list-disc list-inside mb-4"></ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-1">Key Features:</h3>
+        <ul id="keyFeatures" class="list-disc list-inside"></ul>
+      </div>
+    </section>
+
+    <!-- Course Content -->
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-3">Course Content</h2>
+
+      <div id="modulesContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- User Testimonials -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">User Feedback</h2>
+      <div class="space-y-4">
+        <blockquote class="border-l-4 border-blue-600 pl-4 italic text-gray-700">
+          ★★★★★ - "Great course!" - Alice
+        </blockquote>
+        <blockquote class="border-l-4 border-blue-600 pl-4 italic text-gray-700">
+          ★★★★☆ - "Helpful for beginners." - Ravi
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+<footer class="bg-white border-t p-10 text-gray-600">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+
+    <!-- Column 1: About -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">About Edu Academy</h3>
+      <p class="text-sm leading-relaxed">
+        Edu Academy is a leading online learning platform offering
+        high-quality courses across Tech, Design, Business and more.
+        Learn at your own pace and boost your career.
+      </p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Quick Links</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-blue-600">Home</a></li>
+        <li><a href="#" class="hover:text-blue-600">Courses</a></li>
+        <li><a href="#" class="hover:text-blue-600">Pricing</a></li>
+        <li><a href="#" class="hover:text-blue-600">Blog</a></li>
+        <li><a href="#" class="hover:text-blue-600">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Support -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Support</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-blue-600">Contact Us</a></li>
+        <li><a href="#" class="hover:text-blue-600">Help Center</a></li>
+        <li><a href="#" class="hover:text-blue-600">Terms of Service</a></li>
+        <li><a href="#" class="hover:text-blue-600">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Connect with Us -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Connect with Us</h3>
+      <div class="flex space-x-4">
+        <a href="#" aria-label="Facebook" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 1 0-11.5 9.87v-6.99h-2.5v-2.88h2.5V9.5c0-2.47 1.46-3.84 3.7-3.84 1.07 0 2.2.19 2.2.19v2.42h-1.23c-1.21 0-1.58.75-1.58 1.52v1.82h2.7l-.43 2.88h-2.27v6.99A10 10 0 0 0 22 12z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Twitter" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37a4 4 0 1 1-4.73-4.73 4 4 0 0 1 4.73 4.73z"/>
+            <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-14h4v2a4 4 0 0 1 4-2z"/>
+            <rect width="4" height="14" x="2" y="10"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+     <p class="mt-4 text-sm">&copy; 2025 Edu Academy. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const course = JSON.parse(localStorage.getItem("selectedCourse"));
+
+  if (!course) {
+    alert("No course selected. Redirecting to homepage.");
+    window.location.href = "index.html";
+  } else {
+    document.getElementById("courseTitle").textContent = course.title;
+    document.getElementById("courseInstructor").textContent = course.instructor;
+    document.getElementById("courseRating").textContent = `⭐ ${course.rating}`;
+    document.getElementById("courseCategory").textContent = course.category;
+    document.getElementById("courseImage").src = course.image;
+    document.getElementById("courseImage").alt = course.title;
+    document.getElementById("coursePrice").textContent = course.price || "₹499";
+
+    document.getElementById("courseLevel").textContent = "Beginner";
+    document.getElementById("courseLanguage").textContent = "English";
+
+    document.getElementById("courseOverview").textContent =
+      "This course provides a comprehensive introduction to the subject, designed for beginners and intermediate learners.";
+
+    const learnPoints = [
+      "Understand core concepts",
+      "Practice with real projects",
+      "Learn best practices",
+      "Prepare for certification",
+    ];
+    const learnUl = document.getElementById("learnPoints");
+    learnPoints.forEach(point => {
+      const li = document.createElement("li");
+      li.textContent = point;
+      learnUl.appendChild(li);
+    });
+
+    const features = [
+      "10 hours of video lectures",
+      "15 downloadable resources",
+      "Quizzes and assignments",
+      "Access on mobile and desktop",
+    ];
+    const featuresUl = document.getElementById("keyFeatures");
+    features.forEach(feature => {
+      const li = document.createElement("li");
+      li.textContent = feature;
+      featuresUl.appendChild(li);
+    });
+  }
+
+  // Update cart count badge
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cartCount").textContent = cart.length;
+  }
+  updateCartCount();
+
+  // Modules data including quizzes
+  const modules = [
+    {
+      id: 1,
+      title: "Module 1: Introduction (10 min)",
+      videoSrc: "images/videos.mp4",
+      duration: 10,
+      quiz: {
+        question: "Which keyword is used to declare a variable  in javascript?",
+        options: ["var", "variable", "letvar"],
+        answer: "var"
+      }
+    },
+    {
+      id: 2,
+      title: "Module 2: Basics (30 min)",
+      videoSrc: "images/videos.mp4",
+      duration: 30,
+      quiz: {
+        question: "What does the method addEventListener() do?",
+        options: ["Adds an event listener", "Removes event listener", "Creates element"],
+        answer: "Adds an event listener"
+      }
+    },
+    {
+      id: 3,
+      title: "Module 3: Advanced Topics (1 hr)",
+      videoSrc: "images/videos.mp4",
+      duration: 60,
+      quiz: {
+        question: "Which of the following is a JavaScript data type?",
+        options: ["Boolean", "Character", "Float"],
+        answer: "Boolean"
+      }
+    },
+    // Extra locked modules to unlock after enroll
+    {
+      id: 4,
+      title: "Module 4: Expert Techniques (45 min)",
+      videoSrc: "images/videos.mp4",
+      duration: 45,
+      quiz: {
+        question: "Module 4 covers?",
+        options: ["Expert Techniques", "Basics", "Introduction", "Summary"],
+        answer: "Expert Techniques"
+      },
+      locked: true
+    },
+    {
+      id: 5,
+      title: "Module 5: Case Studies (50 min)",
+      videoSrc: "images/videos.mp4",
+      duration: 50,
+      quiz: {
+        question: "What will you find in Module 5?",
+        options: ["Case Studies", "Basics", "Introduction", "Summary"],
+        answer: "Case Studies"
+      },
+      locked: true
+    },
+    {
+      id: 6,
+      title: "Module 6: Final Project (1 hr 15 min)",
+      videoSrc: "images/videos.mp4",
+      duration: 75,
+      quiz: {
+        question: "What is the focus of Module 6?",
+        options: ["Final Project", "Basics", "Introduction", "Summary"],
+        answer: "Final Project"
+      },
+      locked: true
+    }
+  ];
+
+  const modulesContainer = document.getElementById("modulesContainer");
+
+  // Load progress and quiz data from localStorage
+  let progressData = JSON.parse(localStorage.getItem(`courseProgress_${course.id}`)) || {};
+  let quizData = JSON.parse(localStorage.getItem(`courseQuiz_${course.id}`)) || {};
+
+  function saveProgress() {
+    localStorage.setItem(`courseProgress_${course.id}`, JSON.stringify(progressData));
+  }
+  function saveQuiz() {
+    localStorage.setItem(`courseQuiz_${course.id}`, JSON.stringify(quizData));
+  }
+
+  // Render modules
+  function renderModules() {
+    modulesContainer.innerHTML = "";
+
+    modules.forEach(module => {
+      // If module locked, disable video and quiz
+      const isLocked = module.locked && !progressData.enrolled;
+
+      // Create module container
+      const moduleDiv = document.createElement("div");
+      moduleDiv.className = "flex flex-col md:flex-row gap-6 items-center border p-4 rounded shadow";
+
+      // Left side - module info and progress
+      const leftDiv = document.createElement("div");
+      leftDiv.className = "md:w-1/3";
+
+      // Title
+      const titleP = document.createElement("p");
+      titleP.className = "font-semibold";
+      titleP.textContent = module.title + (isLocked ? " 🔒 (Locked)" : "");
+      leftDiv.appendChild(titleP);
+
+      // Progress bar container
+      const progressP = document.createElement("p");
+      progressP.className = "text-sm text-gray-600 mb-2";
+      progressP.textContent = "Progress:";
+      leftDiv.appendChild(progressP);
+
+      // Progress bar background container
+      const progressBarBg = document.createElement("div");
+      progressBarBg.className = "w-full bg-gray-300 rounded h-4 mb-1";
+
+      // Progress bar itself
+      const progressBar = document.createElement("div");
+      progressBar.className = "bg-blue-600 h-4 rounded";
+      progressBar.style.width = (progressData[module.id]?.progress || 0) + "%";
+
+      // Set unique ID to update later on timeupdate
+      progressBar.id = `progressBarModule${module.id}`;
+
+      progressBarBg.appendChild(progressBar);
+      leftDiv.appendChild(progressBarBg);
+
+      // Progress text and status
+      const progressText = document.createElement("span");
+      let progPercent = progressData[module.id]?.progress || 0;
+      let progStatus = "⏳ Not Started";
+
+      if(progPercent >= 100) progStatus = "✅ Completed";
+      else if(progPercent > 0) progStatus = "⏳ In Progress";
+
+      progressText.textContent = `${progPercent}% ${progStatus}`;
+      progressText.className = "font-semibold";
+
+      // Set unique ID for updating progress text
+      progressText.id = `progressTextModule${module.id}`;
+
+      leftDiv.appendChild(progressText);
+
+      // Quiz section
+      const quizDiv = document.createElement("div");
+      quizDiv.className = "mt-3";
+
+      if(isLocked) {
+        const lockedMsg = document.createElement("p");
+        lockedMsg.className = "italic text-red-600 font-semibold";
+        lockedMsg.textContent = "Enroll to unlock this module.";
+        quizDiv.appendChild(lockedMsg);
+      } else {
+        const quizComplete = quizData[module.id]?.passed || false;
+        if(quizComplete) {
+          const quizPassedMsg = document.createElement("p");
+          quizPassedMsg.className = "italic text-green-700 font-semibold";
+          quizPassedMsg.textContent = "Quiz Passed ✅";
+          quizDiv.appendChild(quizPassedMsg);
+        } else {
+          // Quiz question and options
+          const quizQuestion = document.createElement("p");
+          quizQuestion.textContent = module.quiz.question;
+          quizQuestion.className = "font-semibold mb-1";
+          quizDiv.appendChild(quizQuestion);
+
+          // Create options as radio buttons
+          module.quiz.options.forEach(option => {
+            const label = document.createElement("label");
+            label.className = "block mb-1 cursor-pointer";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `quiz_${module.id}`;
+            radio.value = option;
+            radio.disabled = quizData[module.id]?.passed || false;
+            radio.className = "mr-2";
+
+            label.appendChild(radio);
+            label.append(option);
+
+            quizDiv.appendChild(label);
+          });
+
+          // Submit button
+          const submitBtn = document.createElement("button");
+          submitBtn.textContent = "Submit Answer";
+          submitBtn.className = "mt-2 bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700";
+          submitBtn.disabled = quizData[module.id]?.passed || false;
+
+          submitBtn.addEventListener("click", () => {
+            const selectedOption = document.querySelector(`input[name="quiz_${module.id}"]:checked`);
+            if (!selectedOption) {
+              alert("Please select an answer.");
+              return;
+            }
+            if (selectedOption.value === module.quiz.answer) {
+              alert("Correct! You passed the quiz.");
+              quizData[module.id] = { passed: true };
+              saveQuiz();
+              renderModules();
+            } else {
+              alert("Incorrect answer. Try again.");
+            }
+          });
+
+          quizDiv.appendChild(submitBtn);
+        }
+      }
+
+      leftDiv.appendChild(quizDiv);
+
+      // Right side - video
+      const rightDiv = document.createElement("div");
+      rightDiv.className = "md:w-2/3";
+
+      const video = document.createElement("video");
+      video.controls = true;
+      video.src = module.videoSrc;
+      video.className = "w-full rounded";
+      video.disabled = isLocked;
+
+      if (isLocked) {
+        video.style.filter = "blur(4px)";
+      }
+
+      // Update progress on video timeupdate without re-rendering modules
+      video.addEventListener("timeupdate", () => {
+        if (video.duration > 0) {
+          let progressPercent = Math.round((video.currentTime / video.duration) * 100);
+          if (!progressData[module.id]) progressData[module.id] = { progress: 0 };
+          if (progressPercent > progressData[module.id].progress) {
+            progressData[module.id].progress = progressPercent;
+            saveProgress();
+
+            // Update progress bar and text directly
+            const progBarElem = document.getElementById(`progressBarModule${module.id}`);
+            const progTextElem = document.getElementById(`progressTextModule${module.id}`);
+
+            if (progBarElem) progBarElem.style.width = progressPercent + "%";
+
+            if (progTextElem) {
+              let status = progressPercent >= 100 ? "✅ Completed" : "⏳ In Progress";
+              progTextElem.textContent = `${progressPercent}% ${status}`;
+            }
+
+            updateMainProgress();
+          }
+        }
+      });
+
+      rightDiv.appendChild(video);
+
+      moduleDiv.appendChild(leftDiv);
+      moduleDiv.appendChild(rightDiv);
+      modulesContainer.appendChild(moduleDiv);
+    });
+  }
+
+  // Calculate and update main progress bar as average progress of all unlocked modules
+  function updateMainProgress() {
+    let totalProgress = 0;
+    let count = 0;
+    modules.forEach(m => {
+      if (!m.locked || (m.locked && progressData.enrolled)) {
+        totalProgress += progressData[m.id]?.progress || 0;
+        count++;
+      }
+    });
+    let averageProgress = count > 0 ? Math.round(totalProgress / count) : 0;
+    document.getElementById("progressBar").style.width = averageProgress + "%";
+    document.getElementById("progressPercent").textContent = averageProgress + "%";
+  }
+
+  // Enroll button unlocks all locked modules
+  document.getElementById("enrollBtn").addEventListener("click", () => {
+    if (!progressData.enrolled) {
+      progressData.enrolled = true;
+      saveProgress();
+      alert(`You have enrolled in "${course.title}"! All modules unlocked.`);
+      renderModules();
+      updateMainProgress();
+    } else {
+      alert("You are already enrolled.");
+    }
+  });
+
+  // Add to Cart button
+  document.getElementById("addToCartBtn").addEventListener("click", () => {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if (!cart.find(c => c.id === course.id)) {
+      cart.push(course);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Added to cart!");
+      updateCartCount();
+    } else {
+      alert("Already in cart.");
+    }
+  });
+
+  // Initial render & progress update
+  renderModules();
+  updateMainProgress();
+
+</script>
+
+
+<script src="navbar.js"></script>
+</body>
+</html>

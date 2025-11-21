@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - Edu Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Simple fade-in animation for form */
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+  <div class="max-w-3xl mx-auto p-6 space-y-10">
+
+    <!-- Course Offer & Value Proposition Section -->
+    <section class="bg-white rounded-lg shadow-lg p-8">
+      <h2 class="text-3xl font-bold text-blue-600 mb-6 text-center">Exclusive Course Offers Just For You!</h2>
+      <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg max-w-xl mx-auto">
+        <li><span class="font-semibold">Get 30% off</span> on your first course enrollment.</li>
+        <li><span class="font-semibold">Access to premium content</span> available only to registered users.</li>
+        <li><span class="font-semibold">Early notifications</span> about new courses and discounts.</li>
+        <li><span class="font-semibold">Certificate of Completion</span> to boost your resume.</li>
+        <li><span class="font-semibold">Connect with industry experts</span> through exclusive webinars.</li>
+      </ul>
+
+      <h3 class="mt-10 text-2xl font-semibold text-center text-gray-800">Why Register?</h3>
+      <p class="mt-3 text-center max-w-xl mx-auto text-gray-600">
+        Registering unlocks the full potential of Edu Academy. Track your progress, save your favorite courses, and enjoy personalized recommendations to accelerate your learning journey.
+      </p>
+    </section>
+
+    <!-- Register Form Section -->
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md fade-in mx-auto">
+      <h2 class="text-2xl font-bold mb-6 text-center text-blue-600">Create Your Account</h2>
+
+      <form id="registerForm" class="space-y-6" novalidate>
+        <!-- Username -->
+        <div>
+          <label for="username" class="block mb-1 font-medium text-gray-700">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            minlength="3"
+            class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Enter your username"
+          />
+          <p id="usernameError" class="text-red-600 text-sm mt-1 hidden">Please enter a valid username (3+ characters).</p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block mb-1 font-medium text-gray-700">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="you@example.com"
+          />
+          <p id="emailError" class="text-red-600 text-sm mt-1 hidden">Please enter a valid email.</p>
+        </div>
+
+        <!-- Password -->
+        <div class="relative">
+          <label for="password" class="block mb-1 font-medium text-gray-700">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="6"
+            class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Enter your password"
+          />
+          <button
+            type="button"
+            id="togglePassword"
+            class="absolute right-3 top-9 text-gray-500 hover:text-gray-700"
+            aria-label="Toggle password visibility"
+            tabindex="-1"
+          >
+            👁️
+          </button>
+          <p id="passwordError" class="text-red-600 text-sm mt-1 hidden">Password must be at least 6 characters.</p>
+        </div>
+
+        <!-- Current Status -->
+        <div>
+          <p class="block mb-1 font-medium text-gray-700">Current Status</p>
+          <div class="flex gap-6">
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="status" value="Student" required class="form-radio text-blue-600" />
+              <span>Student</span>
+            </label>
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="status" value="Graduate" class="form-radio text-blue-600" />
+              <span>Graduate</span>
+            </label>
+          </div>
+          <p id="statusError" class="text-red-600 text-sm mt-1 hidden">Please select your status.</p>
+        </div>
+
+        <!-- Purpose of Course -->
+        <div>
+          <label for="purpose" class="block mb-1 font-medium text-gray-700">Purpose of Taking Course</label>
+          <select
+            id="purpose"
+            name="purpose"
+            required
+            class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="" disabled selected>Select purpose</option>
+            <option value="Skill Development">Skill Development</option>
+            <option value="Career Advancement">Career Advancement</option>
+            <option value="Certification">Certification</option>
+            <option value="Personal Interest">Personal Interest</option>
+          </select>
+          <p id="purposeError" class="text-red-600 text-sm mt-1 hidden">Please select a purpose.</p>
+        </div>
+
+        <!-- Internship Done Previously -->
+        <div>
+          <p class="block mb-1 font-medium text-gray-700">Previous Internship Done?</p>
+          <div class="flex gap-6">
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="internship" value="Yes" required class="form-radio text-blue-600" />
+              <span>Yes</span>
+            </label>
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="internship" value="No" class="form-radio text-blue-600" />
+              <span>No</span>
+            </label>
+          </div>
+          <p id="internshipError" class="text-red-600 text-sm mt-1 hidden">Please select an option.</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+        >
+          Register
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-gray-600">
+        Already have an account?
+        <a href="login.html" class="text-blue-600 hover:underline">Login here</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Password toggle
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        togglePasswordBtn.textContent = '🙈';
+      } else {
+        passwordInput.type = 'password';
+        togglePasswordBtn.textContent = '👁️';
+      }
+    });
+
+    // Form validation
+    const registerForm = document.getElementById('registerForm');
+
+    registerForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Clear previous errors
+      ['usernameError', 'emailError', 'passwordError', 'statusError', 'purposeError', 'internshipError'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      let valid = true;
+
+      // Username validation
+      const username = this.username.value.trim();
+      if (username.length < 3) {
+        document.getElementById('usernameError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const email = this.email.value.trim();
+      if (!emailPattern.test(email)) {
+        document.getElementById('emailError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Password validation
+      const password = this.password.value;
+      if (password.length < 6) {
+        document.getElementById('passwordError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Status validation
+      if (!this.status.value) {
+        document.getElementById('statusError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Purpose validation
+      if (!this.purpose.value) {
+        document.getElementById('purposeError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Internship validation
+      if (!this.internship.value) {
+        document.getElementById('internshipError').classList.remove('hidden');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Save data and simulate registration success
+      const userData = {
+        username,
+        email,
+        password,
+        status: this.status.value,
+        purpose: this.purpose.value,
+        internship: this.internship.value
+      };
+
+      localStorage.setItem('registeredUser', JSON.stringify(userData));
+      alert('Registration successful! You can now login.');
+      window.location.href = 'login.html';
+    });
+  </script>
+
+</body>
+</html>

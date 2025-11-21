@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edu Academy | cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+    <div class="flex items-center space-x-4">
+      <span id="logo" class="text-2xl font-bold text-blue-600 animate-pulse">Edu Academy</span>
+      <select id="categoryFilter" class="border rounded px-2 py-1 text-gray-600">
+        <option value="">All Categories</option>
+        <option value="Tech">Tech</option>
+        <option value="Design">Design</option>
+        <option value="Business">Business</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Development">Development</option>
+        <option value="Photography">Photography</option>
+        <option value="Language">Language</option>
+      </select>
+    </div>
+
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="Search courses..."
+      class="border rounded px-3 py-1 w-64"
+    />
+
+    <!-- Login/Register links shown when not logged in -->
+    <div id="loginRegisterLinks" class="flex items-center space-x-4">
+      <a href="login.html" class="text-gray-600 hover:text-blue-600">Login</a>
+      <a href="register.html" class="text-gray-600 hover:text-blue-600">Register</a>
+      <a href="cart.html" class="relative text-gray-600 hover:text-blue-600">
+        <svg
+          class="w-6 h-6 inline"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          viewBox="0 0 24 24"
+        >
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span
+          id="cartCount"
+          class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1 rounded-full">0</span>
+      </a>
+    </div>
+
+    <!-- User info and logout button shown when logged in -->
+    <div id="userNav" class="hidden items-center space-x-3">
+      <span id="welcomeUser" class="text-gray-700 font-medium"></span>
+      <button
+        id="logoutBtn"
+        class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+        title="Logout"> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto p-6 flex-grow">
+
+  <h1 class="text-3xl font-bold mb-8 text-center md:text-left">My Cart</h1>
+
+  <!-- Cart + Steps and Summary Wrapper -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <!-- Cart Items -->
+    <section class="md:col-span-2 space-y-6">
+      <div id="cartItems" class="space-y-6">
+        <!-- Cart items will appear here -->
+      </div>
+
+      <div
+        id="emptyCartMsg"
+        class="text-center text-gray-600 mt-12 text-xl"
+        style="display:none;"
+      >
+        Your cart is empty.
+      </div>
+    </section>
+
+    <!-- Booking Steps + Summary -->
+    <section class="space-y-8">
+
+      <!-- Steps to Book Course -->
+ <div class="bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-semibold mb-4 border-b pb-2">Courses Offer Details</h2>
+  <ul class="list-disc list-inside space-y-3 text-gray-700">
+    <li>Get lifetime access to all enrolled courses.</li>
+    <li>Exclusive discounts available for multiple course bundles.</li>
+    <li>Access course materials anytime, anywhere, on any device.</li>
+    <li>Certified completion to boost your resume.</li>
+    <li>Personalized learning path and progress tracking.</li>
+  </ul>
+</div>
+
+
+      <!-- Cart Summary -->
+      <div id="cartSummary" class="bg-white p-6 rounded shadow flex flex-col gap-4" style="display:none;">
+        <p class="text-xl font-semibold">Order Summary</p>
+        <div class="flex justify-between text-lg font-bold text-blue-600">
+          <span>Total Price:</span>
+          <span id="totalPrice">₹0</span>
+        </div>
+        <div class="flex gap-4 mt-4">
+          <button
+            id="clearCartBtn"
+            class="flex-grow bg-red-500 text-white px-5 py-2 rounded hover:bg-red-600 transition"
+            aria-label="Clear entire cart"
+          >
+            Clear Cart
+          </button>
+          <button
+            id="checkoutBtn"
+            class="flex-grow bg-green-600 text-white px-5 py-2 rounded hover:bg-green-700 transition"
+          >
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+
+      <!-- Benefits Section -->
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold mb-4 border-b pb-2">Why Book With Us?</h2>
+        <ul class="list-disc list-inside space-y-2 text-gray-700">
+          <li>Access expert instructors and top-quality courses.</li>
+          <li>Flexible learning schedule tailored to you.</li>
+          <li>Certification to boost your career prospects.</li>
+          <li>24/7 support and community access.</li>
+          <li>Affordable prices with great discounts.</li>
+        </ul>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- Recommended Courses -->
+  <section class="mt-12">
+    <h2 class="text-2xl font-bold mb-6">Recommended Courses</h2>
+    <div id="recommendedCourses" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <!-- Recommended course cards will go here -->
+    </div>
+  </section>
+
+</main>
+
+  <!-- Footer -->
+<footer class="bg-white border-t p-10 text-gray-600">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+
+    <!-- Column 1: About -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">About Edu Academy</h3>
+      <p class="text-sm leading-relaxed">
+        Edu Academy is a leading online learning platform offering
+        high-quality courses across Tech, Design, Business and more.
+        Learn at your own pace and boost your career.
+      </p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Quick Links</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-blue-600">Home</a></li>
+        <li><a href="#" class="hover:text-blue-600">Courses</a></li>
+        <li><a href="#" class="hover:text-blue-600">Pricing</a></li>
+        <li><a href="#" class="hover:text-blue-600">Blog</a></li>
+        <li><a href="#" class="hover:text-blue-600">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Support -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Support</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-blue-600">Contact Us</a></li>
+        <li><a href="#" class="hover:text-blue-600">Help Center</a></li>
+        <li><a href="#" class="hover:text-blue-600">Terms of Service</a></li>
+        <li><a href="#" class="hover:text-blue-600">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Connect with Us -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4 text-gray-800">Connect with Us</h3>
+      <div class="flex space-x-4">
+        <a href="#" aria-label="Facebook" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 1 0-11.5 9.87v-6.99h-2.5v-2.88h2.5V9.5c0-2.47 1.46-3.84 3.7-3.84 1.07 0 2.2.19 2.2.19v2.42h-1.23c-1.21 0-1.58.75-1.58 1.52v1.82h2.7l-.43 2.88h-2.27v6.99A10 10 0 0 0 22 12z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Twitter" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37a4 4 0 1 1-4.73-4.73 4 4 0 0 1 4.73 4.73z"/>
+            <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="text-gray-600 hover:text-blue-600">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-14h4v2a4 4 0 0 1 4-2z"/>
+            <rect width="4" height="14" x="2" y="10"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+     <p class="mt-4 text-sm">&copy; 2025 Edu Academy. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+  const cartItemsContainer = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const totalPriceEl = document.getElementById("totalPrice");
+  const cartSummary = document.getElementById("cartSummary");
+  const emptyCartMsg = document.getElementById("emptyCartMsg");
+  const clearCartBtn = document.getElementById("clearCartBtn");
+  const checkoutBtn = document.getElementById("checkoutBtn");
+  const recommendedContainer = document.getElementById("recommendedCourses");
+
+  // Helper: parse price string "₹499" to number 499
+  function parsePrice(priceStr) {
+    return Number(priceStr.replace(/[^\d.]/g, ""));
+  }
+
+  // Save updated cart and refresh UI & count
+  function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount(cart);
+    loadCart();
+  }
+
+  // Update cart count badge
+  function updateCartCount(cart) {
+    cartCount.textContent = cart.length;
+  }
+
+  // Load and render cart
+  function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+      cartItemsContainer.style.display = "none";
+      cartSummary.style.display = "none";
+      emptyCartMsg.style.display = "block";
+      updateCartCount(cart);
+      return;
+    }
+
+    cartItemsContainer.style.display = "block";
+    emptyCartMsg.style.display = "none";
+    cartSummary.style.display = "flex";
+
+    cartItemsContainer.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(course => {
+      total += parsePrice(course.price);
+
+      const courseCard = document.createElement("div");
+      courseCard.className = "flex flex-col md:flex-row items-center gap-4 bg-white p-4 rounded shadow";
+
+      courseCard.innerHTML = `
+        <img src="${course.image}" alt="${course.title}" class="w-28 h-20 object-cover rounded" />
+        <div class="flex-grow">
+          <h3 class="font-semibold text-lg text-gray-800">${course.title}</h3>
+          <p class="text-sm text-gray-500">by ${course.instructor}</p>
+          <p class="text-blue-600 font-bold">${course.price}</p>
+        </div>
+        <button
+          class="remove-btn bg-red-500 text-white px-5 py-2 rounded hover:bg-red-600 transition"
+          aria-label="Remove ${course.title} from cart"
+        >
+          Remove
+        </button>
+      `;
+
+      // Remove button
+      const removeBtn = courseCard.querySelector(".remove-btn");
+      removeBtn.addEventListener("click", () => {
+        const filteredCart = cart.filter(c => c.id !== course.id);
+        saveCart(filteredCart);
+      });
+
+      cartItemsContainer.appendChild(courseCard);
+    });
+
+    totalPriceEl.textContent = `₹${total.toLocaleString()}`;
+    updateCartCount(cart);
+  }
+
+  // Clear cart event
+  clearCartBtn.addEventListener("click", () => {
+    if (confirm("Are you sure you want to clear the entire cart?")) {
+      localStorage.removeItem("cart");
+      loadCart();
+    }
+  });
+
+  // Proceed to checkout event
+  checkoutBtn.addEventListener("click", () => {
+    // Redirect to checkout page
+    window.location.href = "checkout.html";
+  });
+
+  // Recommended Courses - Sample Data (same as before)
+  const recommendedCourses = [
+    {
+      id: "r1",
+      title: "Advanced JavaScript",
+      instructor: "John Doe",
+      price: "₹799",
+      image: "images/js.jpeg",
+    },
+    {
+      id: "r2",
+      title: "UI/UX Design Fundamentals",
+      instructor: "Jane Smith",
+      price: "₹699",
+      image: "images/ui.jpeg",
+    },
+    {
+      id: "r3",
+      title: "Digital Marketing Basics",
+      instructor: "Mark Wilson",
+      price: "₹599",
+      image: "images/digital.jpeg",
+    },
+    {
+      id: "r4",
+      title: "Python for Data Science",
+      instructor: "Alice Johnson",
+      price: "₹899",
+      image: "images/python.jpeg",
+    },
+  ];
+
+  function loadRecommendedCourses() {
+    recommendedContainer.innerHTML = "";
+    recommendedCourses.forEach(course => {
+      const card = document.createElement("div");
+      card.className = "bg-white rounded shadow overflow-hidden cursor-pointer hover:shadow-lg transition";
+
+      card.innerHTML = `
+        <img src="${course.image}" alt="${course.title}" class="w-full h-40 object-cover" />
+        <div class="p-4">
+          <h3 class="font-semibold text-lg mb-1">${course.title}</h3>
+          <p class="text-sm text-gray-600 mb-2">by ${course.instructor}</p>
+          <p class="text-blue-600 font-bold">${course.price}</p>
+          <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition enroll-btn">Enroll Now</button>
+        </div>
+      `;
+
+      // Enroll button adds course to cart
+      card.querySelector(".enroll-btn").addEventListener("click", () => {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (!cart.find(c => c.id === course.id)) {
+          cart.push(course);
+          localStorage.setItem("cart", JSON.stringify(cart));
+          alert(`Added "${course.title}" to your cart.`);
+          loadCart();
+        } else {
+          alert(`"${course.title}" is already in your cart.`);
+        }
+      });
+
+      recommendedContainer.appendChild(card);
+    });
+  }
+
+  window.onload = () => {
+    loadCart();
+    loadRecommendedCourses();
+  }
+</script>
+
+  <script src="navbar.js"></script>
+</body>
+</html>
